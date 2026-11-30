@@ -1,6 +1,6 @@
 @font-face{font-family:'League Gothic';src:url('/fonts/LeagueGothic-Regular.woff2') format('woff2');font-display:swap}
 @font-face{font-family:'Young Serif';src:url('/fonts/YoungSerif-Regular.woff2') format('woff2');font-display:swap}
-:root{--paper:#e8e8e3;--card:#f2f2ee;--ink:#111;--soft:#4f4f4b;--spot:#2236d6;--rule:#111;--display:'League Gothic',Impact,'Arial Narrow',sans-serif;--text:'Young Serif',Georgia,serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+:root{--paper:#e8e8e3;--card:#f2f2ee;--ink:#111;--soft:#4f4f4b;--spot:#6e4527;--rule:#111;--display:'League Gothic',Impact,'Arial Narrow',sans-serif;--text:'Young Serif',Georgia,serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--paper);color:var(--ink);font-family:var(--text);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
 a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
