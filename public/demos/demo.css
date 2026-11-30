@@ -39,7 +39,7 @@ input[type=range]{width:14rem;accent-color:var(--spot)}
 .specs dd{font-family:var(--mono);font-size:.82rem}
 .specs dd.hl{color:var(--spot);font-weight:700}
 .bar{display:inline-block;width:2.6rem;height:.4rem;background:#c9c9c2;vertical-align:middle;margin-right:.35rem}.bar i{display:block;height:100%;background:var(--spot)}
-.tip{font-size:.85rem;margin-top:.6rem;border-left:2px solid var(--spot);padding-left:.6rem;color:var(--soft)}
+.tip{font-size:.85rem;margin-top:.6rem;color:var(--soft)}
 .price{text-align:right;min-width:7rem}
 .price input{font-family:var(--mono);font-size:1.1rem;width:5.2rem;text-align:right;border:1px solid transparent;background:transparent;padding:.1rem .3rem}
 .price input:hover,.price input:focus{border-color:var(--ink);background:#fff}

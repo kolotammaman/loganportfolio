@@ -30,9 +30,8 @@ const builds = [
 
 <section id="built" class="sec" aria-labelledby="built-h">
   <div class="wrap sec-grid">
-    <div class="sec-head"><span class="label"><span class="num">03</span>Built</span></div>
-    <div class="sec-body reveal">
-      <h2 id="built-h">Things I&rsquo;ve built</h2>
+    <div class="sec-head"><h2 id="built-h">Things I&rsquo;ve built</h2></div>
+    <div class="sec-body">
       <p class="prose">
         I use AI every day, mostly Claude, to build things I couldn&rsquo;t have built a year ago. I come up with the
         idea and decide how it should work. The AI writes a lot of the code, and I test it and keep going until it
@@ -42,7 +41,6 @@ const builds = [
         {builds.map((b, i) => {
           const inner = (
             <Fragment>
-              <span class="row-no">{String(i + 1).padStart(2, '0')}</span>
               <span>
                 <span class="row-title">{b.title}</span>
                 <span class="row-desc" set:html={b.desc} />

@@ -42,32 +42,6 @@ const ogImage = new URL('/og-image.jpg', Astro.site).href;
     <slot />
 
     <script>
-      // Reveal on scroll (opacity only, so it never fights the scroll thread)
-      const io = new IntersectionObserver(
-        (entries) => {
-          for (const e of entries) {
-            if (!e.isIntersecting) continue;
-            e.target.classList.add('visible');
-            io.unobserve(e.target);
-          }
-        },
-        { threshold: 0.05 }
-      );
-      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
-
-      // Philadelphia clock in the masthead
-      const clock = document.getElementById('clock');
-      if (clock) {
-        const fmt = new Intl.DateTimeFormat('en-US', {
-          timeZone: 'America/New_York',
-          hour: 'numeric',
-          minute: '2-digit',
-        });
-        const tick = () => (clock.textContent = `Philadelphia ${fmt.format(new Date())}`);
-        tick();
-        setInterval(tick, 15000);
-      }
-
       // Scroll-spy for the masthead links
       const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.mast nav a'));
       const secs = links

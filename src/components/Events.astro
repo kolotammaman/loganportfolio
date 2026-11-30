@@ -29,9 +29,8 @@ const pieces = [
 
 <section id="events" class="sec" aria-labelledby="events-h">
   <div class="wrap sec-grid">
-    <div class="sec-head"><span class="label"><span class="num">04</span>Events</span></div>
-    <div class="sec-body reveal">
-      <h2 id="events-h">Events I&rsquo;ve run</h2>
+    <div class="sec-head"><h2 id="events-h">Events I&rsquo;ve run</h2></div>
+    <div class="sec-body">
       <p class="prose">
         Most of these were for the young adults and men&rsquo;s groups at my parish. I usually end up doing the whole
         thing, from the plan to the printed materials.
@@ -40,7 +39,6 @@ const pieces = [
         {pieces.map((p, i) => {
           const inner = (
             <Fragment>
-              <span class="row-no">{String(i + 1).padStart(2, '0')}</span>
               <span>
                 <span class="row-title">{p.title}</span>
                 <span class="row-desc" set:html={p.desc} />
@@ -64,8 +62,8 @@ const pieces = [
       </p>
       <p class="label muted">
         Iron Dip host script:
-        <a href="/events/iron-dip/host-script.pdf" target="_blank" rel="noopener">open PDF &nearr;</a>
-        &nbsp;/&nbsp; The Saint Party app is under <a href="#built">Things I&rsquo;ve built &nearr;</a>.
+        <a href="/events/iron-dip/host-script.pdf" target="_blank" rel="noopener">open PDF</a>
+        &nbsp;/&nbsp; The Saint Party app is under <a href="#built">Things I&rsquo;ve built</a>.
       </p>
     </div>
   </div>

@@ -7,9 +7,8 @@ const certs = [
 
 <section id="education" class="sec" aria-labelledby="education-h">
   <div class="wrap sec-grid">
-    <div class="sec-head"><span class="label"><span class="num">06</span>Education</span></div>
-    <div class="sec-body reveal">
-      <h2 id="education-h">Education</h2>
+    <div class="sec-head"><h2 id="education-h">Education</h2></div>
+    <div class="sec-body">
 
       <div class="edu">
         <h3>University of Pennsylvania</h3>
@@ -23,7 +22,6 @@ const certs = [
       <div class="rows">
         {certs.map((c, i) => (
           <div class="row">
-            <span class="row-no">{String(i + 1).padStart(2, '0')}</span>
             <span>
               <span class="row-title">{c.name}</span>
               <span class="row-desc">{c.note}</span>
