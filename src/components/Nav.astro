@@ -1,24 +1,48 @@
 ---
-const navLinks = [
-  { href: '#about', label: 'About' },
-  { href: '#experience', label: 'Work' },
-  { href: '#built', label: 'Built' },
-  { href: '#events', label: 'Events' },
-  { href: '#skills', label: 'Skills' },
-  { href: '#education', label: 'Education' },
-  { href: '#contact', label: 'Contact' },
+// Disclosure menus built on the popover attribute: click to open, Esc or outside click to close.
+const work = [
+  { href: '#experience', label: 'Where I’ve worked' },
+  { href: '#built', label: 'Things I’ve built' },
+  { href: '#events', label: 'Events I’ve run' },
 ];
+const background = [
+  { href: '#skills', label: 'Skills and tools' },
+  { href: '#education', label: 'Education' },
+];
+const menus = [
+  { id: 'menu-work', label: 'Work', links: work },
+  { id: 'menu-background', label: 'Background', links: background },
+];
+const all = [{ href: '#about', label: 'About me' }, ...work, ...background, { href: '#contact', label: 'Get in touch' }];
 ---
 
 <header class="mast">
   <div class="wrap">
     <a href="#top" class="mark" aria-label="Logan Moseley, back to top">L. Moseley</a>
     <nav aria-label="Main navigation">
-      <ul>
-        {navLinks.map(({ href, label }) => (
-          <li><a href={href}>{label}</a></li>
+      <ul class="nav-wide">
+        <li><a href="#about">About</a></li>
+        {menus.map((m) => (
+          <li>
+            <button type="button" popovertarget={m.id}>{m.label}</button>
+            <div id={m.id} class="menu" popover>
+              <ul>
+                {m.links.map((l) => (<li><a href={l.href}>{l.label}</a></li>))}
+              </ul>
+            </div>
+          </li>
         ))}
+        <li><a href="#contact">Contact</a></li>
       </ul>
+      <div class="nav-narrow">
+        <button type="button" popovertarget="menu-index">Index</button>
+        <div id="menu-index" class="menu" popover>
+          <ul>
+            {all.map((l) => (<li><a href={l.href}>{l.label}</a></li>))}
+          </ul>
+        </div>
+      </div>
     </nav>
   </div>
+  <div class="progress" aria-hidden="true"></div>
 </header>

@@ -38,23 +38,26 @@ const builds = [
         actually works. Some of these are finished. A couple I stopped once the prototype worked.
       </p>
       <div class="rows">
-        {builds.map((b, i) => {
-          const inner = (
-            <Fragment>
-              <span>
-                <span class="row-title">{b.title}</span>
-                <span class="row-desc" set:html={b.desc} />
-              </span>
-              <span class="row-meta">
-                <span class="label">{b.kind}</span>
-                {b.href && (<Fragment><br /><span class="row-arrow" aria-hidden="true">&nearr;</span></Fragment>)}
-              </span>
-            </Fragment>
-          );
-          return b.href ? (
-            <a class="row" href={b.href} target="_blank" rel="noopener">{inner}</a>
-          ) : (
-            <div class="row">{inner}</div>
+        {builds.map((b) => {
+          const cut = b.desc.indexOf('. ');
+          const lead = cut === -1 ? b.desc : b.desc.slice(0, cut + 1);
+          const rest = cut === -1 ? '' : b.desc.slice(cut + 2);
+          return (
+            <article class="row">
+              <div>
+                <h3 class="row-title">
+                  {b.href ? (<a href={b.href} target="_blank" rel="noopener">{b.title} <span class="row-arrow" aria-hidden="true">&nearr;</span></a>) : b.title}
+                </h3>
+                <p class="row-desc" set:html={lead} />
+                {rest && (
+                  <details class="more">
+                    <summary>More<span class="sr"> about {b.title}</span></summary>
+                    <p class="row-desc" set:html={rest} />
+                  </details>
+                )}
+              </div>
+              <p class="row-meta label">{b.kind}</p>
+            </article>
           );
         })}
       </div>

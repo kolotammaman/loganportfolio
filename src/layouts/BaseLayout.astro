@@ -42,8 +42,15 @@ const ogImage = new URL('/og-image.jpg', Astro.site).href;
     <slot />
 
     <script>
-      // Scroll-spy for the masthead links
-      const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.mast nav a'));
+      // Close a menu once one of its links is followed
+      document.querySelectorAll<HTMLElement>('.menu').forEach((menu) => {
+        menu.addEventListener('click', (e) => {
+          if ((e.target as HTMLElement).closest('a')) menu.hidePopover?.();
+        });
+      });
+
+      // Mark where you are, on the link and on the button of the menu that holds it
+      const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.nav-wide a'));
       const secs = links
         .map((a) => document.querySelector<HTMLElement>(a.getAttribute('href') ?? ''))
         .filter((s): s is HTMLElement => !!s);
@@ -52,9 +59,32 @@ const ogImage = new URL('/og-image.jpg', Astro.site).href;
         let active = '';
         for (const s of secs) if (s.offsetTop <= mid) active = s.id;
         links.forEach((a) => a.setAttribute('aria-current', String(a.getAttribute('href') === `#${active}`)));
+        document.querySelectorAll<HTMLElement>('.nav-wide button').forEach((b) => {
+          const holds = b.parentElement?.querySelector('a[aria-current="true"]');
+          b.classList.toggle('here', !!holds);
+        });
       };
       window.addEventListener('scroll', spy, { passive: true });
       spy();
+
+      // The figures stamp in once. They are only hidden if this script runs and motion is welcome.
+      const stats = document.querySelector('.stats');
+      if (stats && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        stats.classList.add('armed');
+        new IntersectionObserver(
+          ([entry], io) => {
+            if (!entry.isIntersecting) return;
+            stats.classList.add('stamped');
+            io.disconnect();
+          },
+          { threshold: 0.6 }
+        ).observe(stats);
+      }
+
+      // Print everything, including folded text
+      window.addEventListener('beforeprint', () => {
+        document.querySelectorAll('details').forEach((d) => (d.open = true));
+      });
     </script>
   </body>
 </html>

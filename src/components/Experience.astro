@@ -61,10 +61,20 @@ const jobs = [
               </div>
             </div>
             <ul>
-              {job.bullets.map((b) => (
+              {job.bullets.slice(0, 3).map((b) => (
                 <li set:html={b} />
               ))}
             </ul>
+            {job.bullets.length > 3 && (
+              <details class="more">
+                <summary>{job.bullets.length - 3} more from this job</summary>
+                <ul>
+                  {job.bullets.slice(3).map((b) => (
+                    <li set:html={b} />
+                  ))}
+                </ul>
+              </details>
+            )}
           </article>
         ))}
       </div>

@@ -36,23 +36,26 @@ const pieces = [
         thing, from the plan to the printed materials.
       </p>
       <div class="rows">
-        {pieces.map((p, i) => {
-          const inner = (
-            <Fragment>
-              <span>
-                <span class="row-title">{p.title}</span>
-                <span class="row-desc" set:html={p.desc} />
-              </span>
-              <span class="row-meta">
-                <span class="label">{p.kind}</span>
-                {p.href && (<Fragment><br /><span class="row-arrow" aria-hidden="true">&nearr;</span></Fragment>)}
-              </span>
-            </Fragment>
-          );
-          return p.href ? (
-            <a class="row" href={p.href} target="_blank" rel="noopener">{inner}</a>
-          ) : (
-            <div class="row">{inner}</div>
+        {pieces.map((p) => {
+          const cut = p.desc.indexOf('. ');
+          const lead = cut === -1 ? p.desc : p.desc.slice(0, cut + 1);
+          const rest = cut === -1 ? '' : p.desc.slice(cut + 2);
+          return (
+            <article class="row">
+              <div>
+                <h3 class="row-title">
+                  {p.href ? (<a href={p.href} target="_blank" rel="noopener">{p.title} <span class="row-arrow" aria-hidden="true">&nearr;</span></a>) : p.title}
+                </h3>
+                <p class="row-desc" set:html={lead} />
+                {rest && (
+                  <details class="more">
+                    <summary>More<span class="sr"> about {p.title}</span></summary>
+                    <p class="row-desc" set:html={rest} />
+                  </details>
+                )}
+              </div>
+              <p class="row-meta label">{p.kind}</p>
+            </article>
           );
         })}
       </div>
