@@ -189,7 +189,7 @@ em { font-style: normal; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
 .hero-photo {
   width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: top;
-  filter: grayscale(1) contrast(1.08);
+  /* shown in color: the portrait was graded before export */
   border: 1px solid var(--rule);
 }
 .facts { display: grid; margin-top: 2rem; max-width: 34rem; }
